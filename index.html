@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kleemarkt</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="icon" type="image/png" href="media/favicon.png" />
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar__logo">KLEEMARKT</div>
+      <div class="navbar__actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-btn__badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- REP BANNER (only shown when rep-id is in URL) -->
+    <div class="rep-banner" id="repBanner" style="display:none;">
+      <div class="rep-banner__inner">
+        <div class="rep-banner__image-wrap" id="repBannerImageWrap">
+          <img class="rep-banner__image" id="repBannerImage" src="" alt="" />
+        </div>
+        <p class="rep-banner__text" id="repBannerText"></p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+      <ip-embed-leaflet id="horizon" alias="kleemarkt/black-coffee">
+        <div slot="loading" class="horizon-loader">
+          <span class="loader"></span>
+        </div>
+        <div slot="error" class="horizon-state horizon-state--error">
+          <p>Something went wrong loading the experience.</p>
+        </div>
+      </ip-embed-leaflet>
+    </main>
+
+    <!-- OFFER MODAL -->
+    <div class="modal" id="offerModal">
+      <div class="modal__dialog">
+        <button class="modal__close" id="modalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal__header">
+          <h2 class="modal__offer-title" id="modalOfferHeader"></h2>
+        </div>
+        <hr class="modal__divider" />
+        <div class="modal__body">
+          <div class="modal__product-image-wrap">
+            <img class="modal__product-image" id="modalProductImage" src="" alt="" />
+          </div>
+          <div class="modal__product-info">
+            <div class="modal__product-pricing">
+              <span class="modal__sale-price" id="modalProductSalePrice"></span>
+              <span class="modal__price" id="modalProductPrice"></span>
+            </div>
+            <hr class="modal__divider" />
+            <div class="modal__product-selector" id="modalProductTabs"></div>
+            <p class="modal__offer-summary" id="modalOfferSummary"></p>
+            <div class="modal__actions">
+              <div class="modal__quantity">
+                <button class="qty-btn" id="modalQtyMinus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value" id="modalQuantity">1</span>
+                <button class="qty-btn" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="modal__add-to-cart" id="modalAddToCart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-sidebar__header">
+        <h2 class="cart-sidebar__title">Your Cart</h2>
+        <button class="cart-sidebar__close" id="sidebarClose" aria-label="Close cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-sidebar__items" id="cartItems"></div>
+      <div class="cart-sidebar__footer" id="cartFooter">
+        <div class="cart-sidebar__subtotal">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">€0.00</span>
+        </div>
+        <button class="cart-sidebar__checkout" id="checkoutBtn">Checkout</button>
+      </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkoutModal">
+      <div class="modal__dialog modal__dialog--checkout">
+        <button class="modal__close" id="checkoutModalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal__header">
+          <h2 class="modal__offer-title" id="checkoutTitle">Checkout</h2>
+        </div>
+        <hr class="modal__divider" />
+        <div id="checkoutViewOptions"></div>
+        <div id="checkoutViewReps"      style="display:none;"></div>
+        <div id="checkoutViewManual"    style="display:none;"></div>
+        <div id="checkoutViewRepDirect" style="display:none;"></div>
+        <div id="checkoutViewEmail"     style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- TERMS MODAL -->
+    <div class="modal" id="termsModal">
+      <div class="modal__dialog modal__dialog--terms">
+        <button class="modal__close" id="termsModalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal__header">
+          <h2 class="modal__offer-title">Terms & Conditions</h2>
+        </div>
+        <hr class="modal__divider" />
+        <div class="terms-modal__content">
+          <p class="terms-modal__text">
+            This is a dummy example of a Horizon checkout experience powered by iPaper.
+            It is intended for demonstration purposes only and does not represent a real
+            transactional ecommerce setup.
+          </p>
+          <p class="terms-modal__text">
+            Horizon is a product from iPaper. If you want to learn more, use the link below.
+          </p>
+          <a
+            class="terms-modal__link"
+            href="https://www.ipaper.io/get-started?dd_aid=64249690-b955-4e4d-81b8-1fe27cbadee2&__hstc=47010040.e9f2f5b763207706bc8ad139aef705f6.1775629551777.1778591415128.1778679752552.20&__hssc=47010040.1.1778679752552&__hsfp=95a9dcb5ffa62919b2d3b4367807d008"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Learn more about iPaper
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORIZON EMBED SCRIPT -->
+    <script defer src="https://embed.ipaper.io/web.js" type="module"></script>
+
+    <!-- OUR SCRIPTS -->
+    <script type="module" src="scripts/main.js"></script>
+
+  </body>
+</html>

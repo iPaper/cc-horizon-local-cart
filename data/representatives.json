@@ -1,0 +1,12 @@
+[
+  { "repId": "1",  "name": "Sofia Ramirez",    "image": "1.png",  "phone": "4555555555" },
+  { "repId": "2",  "name": "Daniel Carter",    "image": "2.png",  "phone": "4555555555" },
+  { "repId": "3",  "name": "Monique Johnson",  "image": "3.png",  "phone": "4555555555" },
+  { "repId": "4",  "name": "Kenji Tanaka",     "image": "4.png",  "phone": "4555555555" },
+  { "repId": "5",  "name": "Emily Foster",     "image": "5.png",  "phone": "4555555555" },
+  { "repId": "6",  "name": "Arjun Mehta",      "image": "6.png",  "phone": "4555555555" },
+  { "repId": "7",  "name": "Isabella Torres",  "image": "7.png",  "phone": "4555555555" },
+  { "repId": "8",  "name": "Michael Bennett",  "image": "8.png",  "phone": "4555555555" },
+  { "repId": "9",  "name": "Jamal Washington", "image": "9.png",  "phone": "4555555555" },
+  { "repId": "10", "name": "Yuki Nakamura",    "image": "10.png", "phone": "4555555555" }
+]
